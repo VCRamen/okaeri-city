@@ -1,0 +1,34 @@
+地図ファイルの利用条件
+
+このフォルダーの matsue.json、matsue-buildings.json、matsue-blocks.json、matsue-solids.json と、
+nogi.json、nogi-buildings.json、nogi-blocks.json、nogi-solids.json は、OpenStreetMap のデータを加工して作ったデータベースです。
+Open Database License (ODbL) 1.0 のもとで利用できます。
+
+  元データ      © OpenStreetMap contributors
+                https://www.openstreetmap.org/copyright
+  データの日付  それぞれのファイルの version に記載
+  加工の内容    松江市中心部を切り出し、座標を 0.1 m 単位にそろえ、地区の境界、地名の位置、
+                道路データの途切れを補う接続を加えた。作り方は tools/build-map.ts にある。
+                matsue-buildings.json は、二つの地区の建物の番号、形、用途の分類、いちばん近い町名を
+                まとめたもの。作り方は tools/build-buildings.ts にある。
+                matsue-blocks.json は、その建物を、道と水面で囲まれた「一角」に分け、輪郭を付けたもの。
+                作り方は tools/build-blocks.ts と tools/blocks.ts にある。
+                matsue-solids.json は、matsue.json の建物ごとの高さと形、城山の起伏をまとめたもの。
+                高さか階数が元データにあったのは 78 棟で、残りの高さと、すべての起伏は見積もり。
+                作り方は tools/build-solids.ts にある。
+                nogi で始まる4つは、松江市の乃木駅周辺を、同じ作り方で切り出したもの。
+                高さか階数が元データにあったのは 171 棟で、残りの高さは見積もり。起伏は入れていない。
+
+                ほかの街（towns.json の一覧にあるもの）の「名札.json」「名札-buildings.json」「名札-blocks.json」
+                「名札-solids.json」「名札-town.json」と、一覧の towns.json は、渡した1点のまわりを、自動で
+                切り出して加工したもの。海は海岸線から作り、地区の境界と起動基地は計算で決めた。
+                高さか階数が元データにある棟数は、各 solids.json の measured に記載。残りの高さは見積もり。
+                作り方は tools/add-town.ts と tools/auto.ts にある。これらも同じ ODbL 1.0 で利用できる。
+
+These databases (matsue.json, matsue-buildings.json, matsue-blocks.json, matsue-solids.json,
+nogi.json, nogi-buildings.json, nogi-blocks.json, nogi-solids.json, towns.json and every file of the towns listed in it) contain information from
+OpenStreetMap and are made available under the Open Database License: https://opendatacommons.org/licenses/odbl/1-0/
+Any rights in individual contents of the databases are licensed under the Database Contents
+License: https://opendatacommons.org/licenses/dbcl/1-0/
+In matsue-solids.json, only 78 building heights come from OpenStreetMap; the others and the terrain are estimates.
+In nogi-solids.json, only 171 building heights come from OpenStreetMap; the others are estimates.

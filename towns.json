@@ -1,0 +1,750 @@
+{
+ "format": 1,
+ "license": "ODbL-1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+ "attribution": "© OpenStreetMap contributors",
+ "source": "https://www.openstreetmap.org/copyright",
+ "towns": [
+  {
+   "id": "hakodate",
+   "name": "函館",
+   "title": "函館駅周辺",
+   "prefecture": "北海道",
+   "city": {
+    "code": "01202",
+    "name": "函館市"
+   },
+   "station": "函館駅",
+   "hasSea": true,
+   "buildings": 2883,
+   "blocks": 212
+  },
+  {
+   "id": "otaru",
+   "name": "小樽",
+   "title": "小樽駅周辺",
+   "prefecture": "北海道",
+   "city": {
+    "code": "01203",
+    "name": "小樽市"
+   },
+   "station": "小樽駅",
+   "hasSea": true,
+   "buildings": 3849,
+   "blocks": 205
+  },
+  {
+   "id": "kushiro",
+   "name": "釧路",
+   "title": "釧路駅周辺",
+   "prefecture": "北海道",
+   "city": {
+    "code": "01206",
+    "name": "釧路市"
+   },
+   "station": "釧路駅",
+   "hasSea": true,
+   "buildings": 3020,
+   "blocks": 254
+  },
+  {
+   "id": "hirosaki",
+   "name": "弘前",
+   "title": "弘前駅周辺",
+   "prefecture": "青森県",
+   "city": {
+    "code": "02202",
+    "name": "弘前市"
+   },
+   "station": "弘前駅",
+   "hasSea": false,
+   "buildings": 3888,
+   "blocks": 266
+  },
+  {
+   "id": "morioka",
+   "name": "盛岡",
+   "title": "盛岡駅周辺",
+   "prefecture": "岩手県",
+   "city": {
+    "code": "03201",
+    "name": "盛岡市"
+   },
+   "station": "盛岡駅",
+   "hasSea": false,
+   "buildings": 3059,
+   "blocks": 171
+  },
+  {
+   "id": "sendai",
+   "name": "仙台",
+   "title": "仙台駅周辺",
+   "prefecture": "宮城県",
+   "city": {
+    "code": "04100",
+    "name": "仙台市"
+   },
+   "station": "仙台駅",
+   "hasSea": false,
+   "buildings": 3584,
+   "blocks": 266
+  },
+  {
+   "id": "kakunodate",
+   "name": "角館",
+   "title": "角館駅周辺",
+   "prefecture": "秋田県",
+   "city": {
+    "code": "05215",
+    "name": "仙北市"
+   },
+   "station": "角館駅",
+   "hasSea": false,
+   "buildings": 3656,
+   "blocks": 128
+  },
+  {
+   "id": "sakata",
+   "name": "酒田",
+   "title": "酒田駅周辺",
+   "prefecture": "山形県",
+   "city": {
+    "code": "06204",
+    "name": "酒田市"
+   },
+   "station": "酒田駅",
+   "hasSea": true,
+   "buildings": 2547,
+   "blocks": 126
+  },
+  {
+   "id": "aizu-wakamatsu",
+   "name": "会津若松",
+   "title": "会津若松駅周辺",
+   "prefecture": "福島県",
+   "city": {
+    "code": "07202",
+    "name": "会津若松市"
+   },
+   "station": "会津若松駅",
+   "hasSea": false,
+   "buildings": 2439,
+   "blocks": 100
+  },
+  {
+   "id": "mito",
+   "name": "水戸",
+   "title": "水戸駅周辺",
+   "prefecture": "茨城県",
+   "city": {
+    "code": "08201",
+    "name": "水戸市"
+   },
+   "station": "水戸駅",
+   "hasSea": false,
+   "buildings": 2857,
+   "blocks": 181
+  },
+  {
+   "id": "nikko",
+   "name": "日光",
+   "title": "東武日光駅周辺",
+   "prefecture": "栃木県",
+   "city": {
+    "code": "09206",
+    "name": "日光市"
+   },
+   "station": "東武日光駅",
+   "hasSea": false,
+   "buildings": 1490,
+   "blocks": 75
+  },
+  {
+   "id": "kiryu",
+   "name": "桐生",
+   "title": "桐生駅周辺",
+   "prefecture": "群馬県",
+   "city": {
+    "code": "10203",
+    "name": "桐生市"
+   },
+   "station": "桐生駅",
+   "hasSea": false,
+   "buildings": 3722,
+   "blocks": 221
+  },
+  {
+   "id": "kawagoe",
+   "name": "川越",
+   "title": "本川越駅周辺",
+   "prefecture": "埼玉県",
+   "city": {
+    "code": "11201",
+    "name": "川越市"
+   },
+   "station": "本川越駅",
+   "hasSea": false,
+   "buildings": 3353,
+   "blocks": 157
+  },
+  {
+   "id": "sawara",
+   "name": "佐原",
+   "title": "佐原駅周辺",
+   "prefecture": "千葉県",
+   "city": {
+    "code": "12236",
+    "name": "香取市"
+   },
+   "station": "佐原駅",
+   "hasSea": false,
+   "buildings": 2797,
+   "blocks": 135
+  },
+  {
+   "id": "asakusa",
+   "name": "浅草",
+   "title": "浅草駅周辺",
+   "prefecture": "東京都",
+   "city": {
+    "code": "13106",
+    "name": "台東区"
+   },
+   "station": "浅草駅",
+   "hasSea": false,
+   "buildings": 4170,
+   "blocks": 298
+  },
+  {
+   "id": "yokohama",
+   "name": "横浜",
+   "title": "桜木町駅周辺",
+   "prefecture": "神奈川県",
+   "city": {
+    "code": "14100",
+    "name": "横浜市"
+   },
+   "station": "桜木町駅",
+   "hasSea": true,
+   "buildings": 2889,
+   "blocks": 258
+  },
+  {
+   "id": "kamakura",
+   "name": "鎌倉",
+   "title": "鎌倉駅周辺",
+   "prefecture": "神奈川県",
+   "city": {
+    "code": "14204",
+    "name": "鎌倉市"
+   },
+   "station": "鎌倉駅",
+   "hasSea": false,
+   "buildings": 3082,
+   "blocks": 82
+  },
+  {
+   "id": "niigata",
+   "name": "新潟",
+   "title": "新潟駅周辺",
+   "prefecture": "新潟県",
+   "city": {
+    "code": "15100",
+    "name": "新潟市"
+   },
+   "station": "新潟駅",
+   "hasSea": false,
+   "buildings": 3430,
+   "blocks": 251
+  },
+  {
+   "id": "takaoka",
+   "name": "高岡",
+   "title": "高岡駅周辺",
+   "prefecture": "富山県",
+   "city": {
+    "code": "16202",
+    "name": "高岡市"
+   },
+   "station": "高岡駅",
+   "hasSea": false,
+   "buildings": 3469,
+   "blocks": 187
+  },
+  {
+   "id": "kanazawa",
+   "name": "金沢",
+   "title": "金沢駅周辺",
+   "prefecture": "石川県",
+   "city": {
+    "code": "17201",
+    "name": "金沢市"
+   },
+   "station": "金沢駅",
+   "hasSea": false,
+   "buildings": 3649,
+   "blocks": 301
+  },
+  {
+   "id": "fukui",
+   "name": "福井",
+   "title": "福井駅周辺",
+   "prefecture": "福井県",
+   "city": {
+    "code": "18201",
+    "name": "福井市"
+   },
+   "station": "福井駅",
+   "hasSea": false,
+   "buildings": 2480,
+   "blocks": 215
+  },
+  {
+   "id": "kofu",
+   "name": "甲府",
+   "title": "甲府駅周辺",
+   "prefecture": "山梨県",
+   "city": {
+    "code": "19201",
+    "name": "甲府市"
+   },
+   "station": "甲府駅",
+   "hasSea": false,
+   "buildings": 2857,
+   "blocks": 145
+  },
+  {
+   "id": "nagano",
+   "name": "長野",
+   "title": "長野駅周辺",
+   "prefecture": "長野県",
+   "city": {
+    "code": "20201",
+    "name": "長野市"
+   },
+   "station": "長野駅",
+   "hasSea": false,
+   "buildings": 3309,
+   "blocks": 222
+  },
+  {
+   "id": "takayama",
+   "name": "高山",
+   "title": "高山駅周辺",
+   "prefecture": "岐阜県",
+   "city": {
+    "code": "21203",
+    "name": "高山市"
+   },
+   "station": "高山駅",
+   "hasSea": false,
+   "buildings": 2572,
+   "blocks": 163
+  },
+  {
+   "id": "atami",
+   "name": "熱海",
+   "title": "熱海駅周辺",
+   "prefecture": "静岡県",
+   "city": {
+    "code": "22205",
+    "name": "熱海市"
+   },
+   "station": "熱海駅",
+   "hasSea": true,
+   "buildings": 3537,
+   "blocks": 150
+  },
+  {
+   "id": "nagoya",
+   "name": "名古屋",
+   "title": "名古屋駅周辺",
+   "prefecture": "愛知県",
+   "city": {
+    "code": "23100",
+    "name": "名古屋市"
+   },
+   "station": "名古屋駅",
+   "hasSea": false,
+   "buildings": 2100,
+   "blocks": 189
+  },
+  {
+   "id": "ise",
+   "name": "伊勢",
+   "title": "伊勢市駅周辺",
+   "prefecture": "三重県",
+   "city": {
+    "code": "24203",
+    "name": "伊勢市"
+   },
+   "station": "伊勢市駅",
+   "hasSea": false,
+   "buildings": 4146,
+   "blocks": 216
+  },
+  {
+   "id": "hikone",
+   "name": "彦根",
+   "title": "彦根駅周辺",
+   "prefecture": "滋賀県",
+   "city": {
+    "code": "25202",
+    "name": "彦根市"
+   },
+   "station": "彦根駅",
+   "hasSea": false,
+   "buildings": 3451,
+   "blocks": 211
+  },
+  {
+   "id": "kyoto",
+   "name": "京都",
+   "title": "京都駅周辺",
+   "prefecture": "京都府",
+   "city": {
+    "code": "26100",
+    "name": "京都市"
+   },
+   "station": "京都駅",
+   "hasSea": false,
+   "buildings": 3118,
+   "blocks": 156
+  },
+  {
+   "id": "osaka",
+   "name": "大阪",
+   "title": "大阪駅周辺",
+   "prefecture": "大阪府",
+   "city": {
+    "code": "27100",
+    "name": "大阪市"
+   },
+   "station": "大阪駅",
+   "hasSea": false,
+   "buildings": 2475,
+   "blocks": 213
+  },
+  {
+   "id": "kobe",
+   "name": "神戸",
+   "title": "神戸駅周辺",
+   "prefecture": "兵庫県",
+   "city": {
+    "code": "28100",
+    "name": "神戸市"
+   },
+   "station": "神戸駅",
+   "hasSea": true,
+   "buildings": 3173,
+   "blocks": 271
+  },
+  {
+   "id": "himeji",
+   "name": "姫路",
+   "title": "姫路駅周辺",
+   "prefecture": "兵庫県",
+   "city": {
+    "code": "28201",
+    "name": "姫路市"
+   },
+   "station": "姫路駅",
+   "hasSea": false,
+   "buildings": 3535,
+   "blocks": 249
+  },
+  {
+   "id": "nara",
+   "name": "奈良",
+   "title": "奈良駅周辺",
+   "prefecture": "奈良県",
+   "city": {
+    "code": "29201",
+    "name": "奈良市"
+   },
+   "station": "奈良駅",
+   "hasSea": false,
+   "buildings": 2683,
+   "blocks": 142
+  },
+  {
+   "id": "wakayama",
+   "name": "和歌山",
+   "title": "和歌山駅周辺",
+   "prefecture": "和歌山県",
+   "city": {
+    "code": "30201",
+    "name": "和歌山市"
+   },
+   "station": "和歌山駅",
+   "hasSea": false,
+   "buildings": 2277,
+   "blocks": 195
+  },
+  {
+   "id": "kurayoshi",
+   "name": "倉吉",
+   "title": "倉吉駅周辺",
+   "prefecture": "鳥取県",
+   "city": {
+    "code": "31203",
+    "name": "倉吉市"
+   },
+   "station": "倉吉駅",
+   "hasSea": false,
+   "buildings": 2714,
+   "blocks": 146
+  },
+  {
+   "id": "tsuwano",
+   "name": "津和野",
+   "title": "津和野駅周辺",
+   "prefecture": "島根県",
+   "city": {
+    "code": "32501",
+    "name": "津和野町"
+   },
+   "station": "津和野駅",
+   "hasSea": false,
+   "buildings": 829,
+   "blocks": 35
+  },
+  {
+   "id": "kurashiki",
+   "name": "倉敷",
+   "title": "倉敷駅周辺",
+   "prefecture": "岡山県",
+   "city": {
+    "code": "33202",
+    "name": "倉敷市"
+   },
+   "station": "倉敷駅",
+   "hasSea": false,
+   "buildings": 3581,
+   "blocks": 224
+  },
+  {
+   "id": "onomichi",
+   "name": "尾道",
+   "title": "尾道駅周辺",
+   "prefecture": "広島県",
+   "city": {
+    "code": "34205",
+    "name": "尾道市"
+   },
+   "station": "尾道駅",
+   "hasSea": true,
+   "buildings": 1100,
+   "blocks": 54
+  },
+  {
+   "id": "yamaguchi",
+   "name": "山口",
+   "title": "山口駅周辺",
+   "prefecture": "山口県",
+   "city": {
+    "code": "35203",
+    "name": "山口市"
+   },
+   "station": "山口駅",
+   "hasSea": false,
+   "buildings": 2888,
+   "blocks": 84
+  },
+  {
+   "id": "tokushima",
+   "name": "徳島",
+   "title": "徳島駅周辺",
+   "prefecture": "徳島県",
+   "city": {
+    "code": "36201",
+    "name": "徳島市"
+   },
+   "station": "徳島駅",
+   "hasSea": false,
+   "buildings": 3472,
+   "blocks": 229
+  },
+  {
+   "id": "takamatsu",
+   "name": "高松",
+   "title": "高松駅周辺",
+   "prefecture": "香川県",
+   "city": {
+    "code": "37201",
+    "name": "高松市"
+   },
+   "station": "高松駅",
+   "hasSea": true,
+   "buildings": 2511,
+   "blocks": 172
+  },
+  {
+   "id": "matsuyama",
+   "name": "松山",
+   "title": "松山市駅周辺",
+   "prefecture": "愛媛県",
+   "city": {
+    "code": "38201",
+    "name": "松山市"
+   },
+   "station": "松山市駅",
+   "hasSea": false,
+   "buildings": 2654,
+   "blocks": 182
+  },
+  {
+   "id": "kochi",
+   "name": "高知",
+   "title": "高知駅周辺",
+   "prefecture": "高知県",
+   "city": {
+    "code": "39201",
+    "name": "高知市"
+   },
+   "station": "高知駅",
+   "hasSea": false,
+   "buildings": 3263,
+   "blocks": 206
+  },
+  {
+   "id": "mojiko",
+   "name": "門司港",
+   "title": "門司港駅周辺",
+   "prefecture": "福岡県",
+   "city": {
+    "code": "40100",
+    "name": "北九州市"
+   },
+   "station": "門司港駅",
+   "hasSea": true,
+   "buildings": 2744,
+   "blocks": 145
+  },
+  {
+   "id": "hakata",
+   "name": "博多",
+   "title": "博多駅周辺",
+   "prefecture": "福岡県",
+   "city": {
+    "code": "40130",
+    "name": "福岡市"
+   },
+   "station": "博多駅",
+   "hasSea": true,
+   "buildings": 2449,
+   "blocks": 226
+  },
+  {
+   "id": "karatsu",
+   "name": "唐津",
+   "title": "唐津駅周辺",
+   "prefecture": "佐賀県",
+   "city": {
+    "code": "41202",
+    "name": "唐津市"
+   },
+   "station": "唐津駅",
+   "hasSea": true,
+   "buildings": 2616,
+   "blocks": 165
+  },
+  {
+   "id": "nagasaki",
+   "name": "長崎",
+   "title": "長崎駅周辺",
+   "prefecture": "長崎県",
+   "city": {
+    "code": "42201",
+    "name": "長崎市"
+   },
+   "station": "長崎駅",
+   "hasSea": true,
+   "buildings": 2631,
+   "blocks": 132
+  },
+  {
+   "id": "hitoyoshi",
+   "name": "人吉",
+   "title": "人吉駅周辺",
+   "prefecture": "熊本県",
+   "city": {
+    "code": "43203",
+    "name": "人吉市"
+   },
+   "station": "人吉駅",
+   "hasSea": false,
+   "buildings": 3452,
+   "blocks": 132
+  },
+  {
+   "id": "beppu",
+   "name": "別府",
+   "title": "別府駅周辺",
+   "prefecture": "大分県",
+   "city": {
+    "code": "44202",
+    "name": "別府市"
+   },
+   "station": "別府駅",
+   "hasSea": true,
+   "buildings": 3076,
+   "blocks": 187
+  },
+  {
+   "id": "nichinan",
+   "name": "飫肥",
+   "title": "飫肥の街",
+   "prefecture": "宮崎県",
+   "city": {
+    "code": "45204",
+    "name": "日南市"
+   },
+   "station": null,
+   "hasSea": false,
+   "buildings": 1530,
+   "blocks": 56
+  },
+  {
+   "id": "kagoshima",
+   "name": "鹿児島",
+   "title": "鹿児島駅周辺",
+   "prefecture": "鹿児島県",
+   "city": {
+    "code": "46201",
+    "name": "鹿児島市"
+   },
+   "station": "鹿児島駅",
+   "hasSea": true,
+   "buildings": 3789,
+   "blocks": 228
+  },
+  {
+   "id": "naha",
+   "name": "那覇",
+   "title": "県庁前駅周辺",
+   "prefecture": "沖縄県",
+   "city": {
+    "code": "47201",
+    "name": "那覇市"
+   },
+   "station": "県庁前駅",
+   "hasSea": true,
+   "buildings": 3656,
+   "blocks": 308
+  },
+  {
+   "id": "ishigaki",
+   "name": "石垣",
+   "title": "石垣の街",
+   "prefecture": "沖縄県",
+   "city": {
+    "code": "47207",
+    "name": "石垣市"
+   },
+   "station": null,
+   "hasSea": true,
+   "buildings": 3205,
+   "blocks": 262
+  }
+ ]
+}
