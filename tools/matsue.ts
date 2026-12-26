@@ -1,0 +1,112 @@
+// 松江の地図ファイルを作るための設定。座標は docs/MATSUE_LAYOUT.md と同じ値を使う。
+// 地区の境界は水際と道に沿わせた線なので、できあがる地図ファイルと同じ ODbL として扱う。
+
+import type { MapPlan } from './plan.ts';
+
+export const MATSUE: MapPlan = {
+  id: 'matsue',
+  name: '松江',
+  folder: '',
+  play: { south: 35.4585, west: 133.043, north: 35.4795, east: 133.07 },
+  scenery: { south: 35.4545, west: 133.0225, north: 35.4835, east: 133.0905 },
+  projection: { lat: 35.4795, lon: 133.043, metersPerLat: 111000, metersPerLon: 90650 },
+  districts: [
+    {
+      id: 'castle',
+      name: '城下地区',
+      at: [35.4722, 133.0555],
+      border: [
+        [35.47794, 133.04553, 'shore'],
+        [35.47771, 133.04842, 'straight'],
+        [35.47765, 133.04850, 'shore'],
+        [35.47594, 133.05266, 'straight'],
+        [35.47587, 133.05308, 'shore'],
+        [35.47020, 133.05742, 'straight'],
+        [35.47000, 133.05761, 'shore'],
+        [35.47007, 133.05879, 'straight'],
+        [35.47003, 133.05887, 'road'],
+        [35.46857, 133.05902, 'straight'],
+        [35.46855, 133.05892, 'shore'],
+        [35.46690, 133.04835, 'straight'],
+        [35.46727, 133.04830, 'shore'],
+        [35.47028, 133.04622, 'straight'],
+        [35.47052, 133.04622, 'shore'],
+      ],
+    },
+    {
+      id: 'station',
+      name: '白潟・駅前地区',
+      at: [35.4618, 133.062],
+      border: [
+        [35.46571, 133.05280, 'shore'],
+        [35.46597, 133.05345, 'straight'],
+        [35.46594, 133.05347, 'shore'],
+        [35.46609, 133.06485, 'straight'],
+        [35.46584, 133.06515, 'road'],
+        [35.46139, 133.06545, 'straight'],
+        [35.46134, 133.06510, 'shore'],
+        [35.46092, 133.05395, 'straight'],
+        [35.46090, 133.05354, 'shore'],
+      ],
+    },
+  ],
+  extraLinks: [
+    { from: [35.46331, 133.05311], to: [35.46349, 133.05344], note: '大灯籠の前で県道37号を渡る' },
+  ],
+  // 大橋川を渡る橋
+  wideBridges: ['宍道湖大橋', '松江大橋', '松江新大橋', 'くにびき大橋'],
+  nameFixes: {
+    北総門橋: '北惣門橋',
+    白瀉本町: '白潟本町',
+  },
+  labels: [
+    { kind: 'station', text: '松江駅', at: [35.464, 133.0639], rank: 1 },
+    { kind: 'station', text: '松江しんじ湖温泉駅', at: [35.46728, 133.04585], rank: 1 },
+    { kind: 'landmark', text: '松江城 天守', at: [35.4751, 133.05076], rank: 1 },
+    { kind: 'landmark', text: '青柳楼の大灯籠', at: [35.46333, 133.05305], rank: 1 },
+
+    { kind: 'water', text: '宍道湖', at: [35.4622, 133.0478], rank: 1 },
+    { kind: 'water', text: '大橋川', at: [35.4676, 133.0621], rank: 1 },
+    { kind: 'water', text: '天神川', at: [35.4612, 133.0592], rank: 2 },
+    { kind: 'water', text: '京橋川', at: [35.4701, 133.053], rank: 2 },
+    { kind: 'water', text: '四十間堀川', at: [35.4735, 133.0455], rank: 2 },
+    { kind: 'water', text: '城山西堀川', at: [35.4722, 133.0498], rank: 2 },
+    { kind: 'water', text: '剣先川', at: [35.4681, 133.0644], rank: 2 },
+
+    { kind: 'park', text: '城山公園', at: [35.4759, 133.0499], rank: 2 },
+    { kind: 'park', text: '末次公園', at: [35.4681, 133.05018], rank: 2 },
+    { kind: 'park', text: '白潟公園', at: [35.46468, 133.0532], rank: 2 },
+    { kind: 'park', text: '千鳥南公園', at: [35.46615, 133.04661], rank: 2 },
+    { kind: 'park', text: '岸公園', at: [35.45941, 133.05217], rank: 2 },
+    { kind: 'park', text: '嫁ヶ島', at: [35.45618, 133.04677], rank: 2 },
+
+    { kind: 'landmark', text: '島根県庁', at: [35.47237, 133.05053], rank: 2 },
+    { kind: 'landmark', text: '松江市役所', at: [35.46809, 133.04809], rank: 2 },
+    { kind: 'landmark', text: 'カラコロ工房', at: [35.47049, 133.05339], rank: 2 },
+    { kind: 'landmark', text: '松江テルサ', at: [35.46417, 133.06198], rank: 2 },
+    { kind: 'landmark', text: '島根県立美術館', at: [35.45975, 133.05269], rank: 2 },
+    { kind: 'landmark', text: '白潟天満宮', at: [35.46179, 133.05608], rank: 2 },
+    { kind: 'landmark', text: '賣布神社', at: [35.46655, 133.05882], rank: 2 },
+    { kind: 'landmark', text: '須衛都久神社', at: [35.46878, 133.05139], rank: 3 },
+    { kind: 'landmark', text: '城山稲荷神社', at: [35.47771, 133.04954], rank: 2 },
+    { kind: 'landmark', text: '興雲閣', at: [35.47358, 133.05046], rank: 2 },
+    { kind: 'landmark', text: '松江歴史館', at: [35.47522, 133.05351], rank: 2 },
+    { kind: 'landmark', text: '小泉八雲記念館', at: [35.4793, 133.04914], rank: 2 },
+    { kind: 'landmark', text: '武家屋敷', at: [35.4785, 133.05067], rank: 2 },
+    { kind: 'landmark', text: '島根県民会館', at: [35.47268, 133.0529], rank: 2 },
+    { kind: 'landmark', text: '松江赤十字病院', at: [35.47072, 133.0571], rank: 2 },
+    { kind: 'landmark', text: '普門院', at: [35.47606, 133.0571], rank: 3 },
+    { kind: 'landmark', text: 'くにびきメッセ', at: [35.46924, 133.06716], rank: 2 },
+  ],
+  centers: [
+    { x: 1800, y: 1650, reach: 380 },
+    { x: 1550, y: 1520, reach: 300 },
+    { x: 1200, y: 1170, reach: 300 },
+    { x: 950, y: 880, reach: 330 },
+    { x: 1180, y: 1600, reach: 260 },
+  ],
+  publicLevels: {
+    島根県庁: 6, 島根県民会館: 5, 松江赤十字病院: 12, くにびきメッセ: 6, 島根県立美術館: 3, 松江歴史館: 1, カラコロ工房: 3, 松江市役所: 5,
+  },
+  keep: '松江城 天守',
+};

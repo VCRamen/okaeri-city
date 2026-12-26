@@ -1,0 +1,32 @@
+{
+  "name": "real-map-reconstruction",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "check": "tsc",
+    "test": "vitest run",
+    "map:fetch": "node tools/fetch-osm.ts",
+    "map:build": "node tools/build-map.ts",
+    "map:buildings": "node tools/build-buildings.ts",
+    "map:blocks": "node tools/build-blocks.ts",
+    "map:solids": "node tools/build-solids.ts",
+    "maps:save": "node tools/save-maps.ts",
+    "town:add": "node tools/add-town.ts",
+    "town:build": "node tools/add-town.ts --build"
+  },
+  "dependencies": {
+    "pixi.js": "8.24.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/three": "0.188.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,63 @@
+# main に送るたびに、全部のテストとビルドをして、どれも通ったときだけ GitHub Pages へ出す。
+# 地図だけを替えたとき（枝 maps）は、Actions の画面からこの手順を手で動かす。
+name: テストと公開
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: テスト（${{ matrix.name }}）
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 足した街
+            files: tests/added
+          - name: 修理
+            files: tests/repair
+          - name: そのほか
+            files: --exclude 'tests/added/**' --exclude 'tests/repair*'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+      - run: npx vitest run ${{ matrix.files }}
+
+  build:
+    name: ビルド
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/prepare
+      - run: npm run build
+        env:
+          VITE_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  publish:
+    name: 公開
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

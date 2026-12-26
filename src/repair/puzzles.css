@@ -1,0 +1,1296 @@
+/* 修理のパズルの盤。試す画面と、街の修理画面で同じものを使う。盤に使える高さは、置く側が --tall で決める。 */
+
+/* ---- 建物の形 ---- */
+
+.shape {
+  width: 100%;
+}
+
+.shape polygon {
+  fill: #101923;
+  stroke: #6d8aa5;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transition: fill 1s, stroke 1s;
+}
+
+.is-done .shape polygon {
+  fill: var(--warm);
+  stroke: #ffe3bd;
+  filter: drop-shadow(0 0 9px rgb(255 184 102 / 0.8));
+}
+
+/* ---- 配線つなぎ ---- */
+
+.wiring,
+.rubble {
+  width: min(100%, var(--tall, 100vh) - 88px, 700px);
+  aspect-ratio: 1;
+}
+
+.wiring {
+  display: grid;
+  /* マスの少ない盤は、大きくなりすぎないようにする */
+  max-width: calc(var(--side) * 175px);
+  grid-template-columns: repeat(var(--side), 1fr);
+  padding: 10px;
+  border: 2px solid #3c4d5e;
+  border-radius: 12px;
+  background: #0c131b;
+  box-shadow: 0 16px 50px rgb(0 0 0 / 0.5);
+}
+
+.wiring button {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #1f2d3b;
+  border-radius: 0;
+  background: #14202c;
+}
+
+.wiring button:hover {
+  background: #1d2e3e;
+}
+
+.wiring button:focus-visible {
+  z-index: 1;
+  outline-offset: -3px;
+}
+
+.wiring button.is-fixed {
+  background: repeating-linear-gradient(45deg, #14202c 0 6px, #1a2a38 6px 12px);
+  cursor: default;
+}
+
+.wiring svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  pointer-events: none;
+}
+
+.wires {
+  fill: none;
+  stroke: #5b7186;
+  stroke-width: 9;
+  transform: rotate(var(--turn));
+  transform-origin: 50px 50px;
+  transition: transform 0.13s ease-out;
+}
+
+.joint {
+  fill: #5b7186;
+}
+
+.lamp {
+  fill: #1a2632;
+  stroke: #7890a6;
+  stroke-width: 5;
+}
+
+.filament {
+  fill: none;
+  stroke: #7890a6;
+  stroke-width: 3;
+}
+
+.halo {
+  fill: rgb(255 190 110 / 0.3);
+  opacity: 0;
+}
+
+.source {
+  fill: #e9f5ff;
+}
+
+.bolt {
+  fill: #12344f;
+}
+
+.is-live .wires {
+  stroke: #ffb866;
+  stroke-width: 12;
+}
+
+.is-live .joint {
+  fill: #ffb866;
+}
+
+.is-live .halo {
+  opacity: 1;
+}
+
+.is-live .lamp {
+  fill: #ffe9c6;
+  stroke: #ffb866;
+}
+
+.is-live .filament {
+  stroke: #a75d10;
+}
+
+/* ---- 配線の引き回し ---- */
+
+.links,
+.leaks,
+.frames {
+  width: min(100%, var(--tall, 100vh) - 104px, 640px);
+}
+
+.links > svg,
+.leaks > svg,
+.frames > svg {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+.links .plate,
+.leaks .plate,
+.frames .plate {
+  fill: #12203a;
+  stroke: #41506b;
+  stroke-width: 0.04;
+}
+
+.slot {
+  fill: #1a2949;
+  stroke: #26385c;
+  stroke-width: 0.03;
+}
+
+.slot.is-block {
+  fill: #0a1120;
+}
+
+.dot {
+  fill: #30446b;
+}
+
+.hatch {
+  fill: none;
+  stroke: #33445f;
+  stroke-width: 0.05;
+  stroke-linecap: round;
+}
+
+.link {
+  color: var(--color);
+}
+
+.link .glow,
+.link .line,
+.link .core {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.link .glow {
+  stroke: rgb(255 214 150 / 0);
+  stroke-width: 0.62;
+  transition: stroke 0.25s;
+}
+
+.link .line {
+  stroke: var(--color);
+  stroke-width: 0.3;
+  opacity: 0.6;
+}
+
+.link .core {
+  stroke: transparent;
+  stroke-width: 0.09;
+}
+
+.link .tip {
+  display: none;
+  fill: var(--color);
+  pointer-events: none;
+}
+
+.link.has-tip .tip {
+  display: block;
+}
+
+.link .node {
+  cursor: grab;
+}
+
+.link .node circle {
+  fill: var(--color);
+  stroke: rgb(255 255 255 / 0.18);
+  stroke-width: 0.06;
+}
+
+.link .node path {
+  fill: #0d1626;
+}
+
+.link.is-joined .glow {
+  stroke: rgb(255 214 150 / 0.16);
+}
+
+.link.is-joined .line,
+.link.is-drawn .line {
+  opacity: 1;
+}
+
+.link.is-joined .core {
+  stroke: #ffe7bf;
+}
+
+.link.is-joined .node circle {
+  stroke: #ffe7bf;
+}
+
+.link.is-fixed .node {
+  cursor: default;
+}
+
+.link.is-fixed .core {
+  stroke-dasharray: 0.02 0.2;
+}
+
+.links .is-drawing {
+  cursor: grabbing;
+}
+
+.links .cursor,
+.leaks .cursor,
+.frames .cursor {
+  display: none;
+  fill: none;
+  stroke: var(--route);
+  stroke-width: 0.05;
+  pointer-events: none;
+}
+
+.links > svg:focus-visible .cursor,
+.leaks > svg:focus-visible .cursor,
+.frames > svg:focus-visible .cursor {
+  display: block;
+}
+
+/* ---- 漏電探し ---- */
+
+.leaks .cable {
+  fill: none;
+  stroke: #2c4063;
+  stroke-width: 0.1;
+  transition: stroke 0.4s;
+}
+
+.leaks .spot {
+  cursor: pointer;
+}
+
+.leaks .slot {
+  transition: fill 0.12s;
+}
+
+.leaks .spot:hover .slot {
+  fill: #22355c;
+}
+
+.leaks .ok,
+.leaks .pin {
+  fill: none;
+  stroke: #6d809f;
+  stroke-width: 0.055;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.leaks .pin {
+  stroke: #ffd9a0;
+}
+
+.leaks .bad {
+  fill: #ffb45c;
+  stroke: #ffb45c;
+  stroke-width: 0.03;
+  stroke-linejoin: round;
+}
+
+.leaks .spot:not(.is-ok) .ok,
+.leaks .spot:not(.is-bad) .bad,
+.leaks .spot:not(.is-fixed) .pin {
+  display: none;
+}
+
+.leaks .is-ok .slot {
+  fill: #131e36;
+}
+
+.leaks .is-bad .slot {
+  fill: #4a2d22;
+  stroke: #b06a35;
+}
+
+.leaks .is-fixed {
+  cursor: default;
+}
+
+.leaks .dial {
+  fill: #dfe8f2;
+}
+
+.leaks .ring {
+  fill: none;
+  stroke: #8fa3bd;
+  stroke-width: 0.045;
+}
+
+.leaks .meter text {
+  fill: #14203a;
+  font-size: 0.46px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.leaks .is-met {
+  cursor: pointer;
+}
+
+.leaks .is-met .dial {
+  fill: #24507a;
+}
+
+.leaks .is-met .ring {
+  stroke: #6fc3f2;
+}
+
+.leaks .is-met text {
+  fill: #d5eeff;
+}
+
+.leaks .is-off .dial {
+  fill: #ff8f86;
+}
+
+.leaks .is-off .ring {
+  stroke: #7a1c1c;
+  stroke-width: 0.07;
+  stroke-dasharray: 0.12 0.09;
+}
+
+.leaks .reach {
+  display: none;
+  fill: rgb(160 210 255 / 0.07);
+  stroke: #9fd4ff;
+  stroke-width: 0.04;
+  pointer-events: none;
+}
+
+.leaks .has-reach .reach {
+  display: block;
+}
+
+.is-done .leaks .cable {
+  stroke: #ffc77d;
+}
+
+.is-done .leaks .bad {
+  fill: #fff0d4;
+  stroke: #ffc77d;
+}
+
+.is-done .leaks .reach {
+  display: none;
+}
+
+.is-done .leaks .spot,
+.is-done .leaks .meter {
+  cursor: default;
+}
+
+/* ---- 鉄骨の組み立て ---- */
+
+.frames {
+  max-width: calc(var(--side) * 130px);
+}
+
+.frames .plate {
+  fill: #141c27;
+  stroke: #46586b;
+}
+
+.frames .way {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 0.3;
+}
+
+.frames .is-aimed .way {
+  stroke: rgb(159 212 255 / 0.2);
+}
+
+.frames .is-blocked .way {
+  stroke: rgb(255 143 134 / 0.3);
+}
+
+.frames .steel {
+  fill: none;
+  stroke: #9db1c5;
+  stroke-width: 0.135;
+}
+
+.frames .steel.two {
+  stroke-width: 0.115;
+}
+
+/* H形の鉄骨の、くぼんだ所 */
+.frames .web {
+  fill: none;
+  stroke: #5d7389;
+  stroke-width: 0.05;
+}
+
+.frames .web.two {
+  stroke-width: 0.04;
+}
+
+.frames .span:not(.is-one) .one,
+.frames .span:not(.is-two) .two {
+  display: none;
+}
+
+.frames .is-fixed .web {
+  stroke: #ffd9a0;
+}
+
+.frames .is-closed .steel {
+  stroke: #ff8f86;
+  stroke-dasharray: 0.12 0.07;
+}
+
+.frames .is-closed .web {
+  stroke: none;
+}
+
+.frames .is-blocking .steel {
+  stroke: #ffc9c4;
+}
+
+.frames .dial {
+  fill: #dfe8f2;
+  stroke: #8fa3bd;
+  stroke-width: 0.03;
+}
+
+.frames .ring {
+  display: none;
+  fill: none;
+  stroke: #7a1c1c;
+  stroke-width: 0.045;
+  stroke-dasharray: 0.09 0.07;
+}
+
+.frames .knot {
+  cursor: grab;
+}
+
+.frames .knot text {
+  fill: #14203a;
+  font-size: 0.34px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.frames .knot.is-met .dial {
+  fill: #24507a;
+  stroke: #6fc3f2;
+}
+
+.frames .knot.is-met text {
+  fill: #d5eeff;
+}
+
+.frames .knot.is-off .dial {
+  fill: #ff8f86;
+  stroke: #7a1c1c;
+}
+
+.frames .knot.is-off .ring {
+  display: block;
+}
+
+.frames .knot.is-closed .dial {
+  stroke: #ff8f86;
+  stroke-dasharray: 0.12 0.07;
+}
+
+.frames .spark {
+  fill: #eaf4ff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-done .frames .steel {
+  stroke: #ffc77d;
+}
+
+.is-done .frames .web {
+  stroke: #a75d10;
+}
+
+.is-done .frames .knot {
+  cursor: default;
+}
+
+.is-done .frames .knot .dial {
+  fill: #fff0d4;
+  stroke: #ffc77d;
+}
+
+.is-done .frames .knot text {
+  fill: #6b3a05;
+}
+
+/* 組み上がると、継ぎ手が順に溶接で光る */
+.is-done .frames .spark {
+  animation: weld 0.32s calc(var(--n) * 22ms) ease-out;
+}
+
+@keyframes weld {
+  0% {
+    opacity: 0.95;
+  }
+
+  35% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---- 配線のはめ込み ---- */
+
+.panels {
+  display: grid;
+  grid-template-columns: auto 130px;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  user-select: none;
+  touch-action: none;
+}
+
+.panels .wiring {
+  width: min(100vw - 292px - 64px - 154px, var(--tall, 100vh) - 104px, 620px);
+}
+
+.wiring button.is-blank {
+  background: #05080c;
+  box-shadow: inset 0 0 0 2px #2c3e50;
+}
+
+.wiring button.is-loose {
+  background: #22384c;
+}
+
+.wiring button.is-lifted .wires,
+.wiring button.is-lifted .joint {
+  opacity: 0.25;
+}
+
+.panels .wiring button:not(.is-blank, .is-loose) {
+  cursor: default;
+}
+
+.panels .wiring button {
+  overflow: hidden;
+}
+
+.wiring button.is-preview {
+  background: #16293a;
+}
+
+.is-preview svg {
+  opacity: 0.55;
+}
+
+.tray {
+  display: grid;
+  gap: 12px;
+}
+
+.tray button {
+  position: relative;
+  padding: 0;
+  background: #22384c;
+}
+
+.tray button:disabled {
+  opacity: 0.25;
+}
+
+.tray svg {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+
+.tray b {
+  position: absolute;
+  right: 6px;
+  bottom: 2px;
+  font-size: 13px;
+}
+
+.tray [aria-pressed='true'] {
+  border-color: var(--route);
+  outline: 2px solid var(--route);
+}
+
+.panel-ghost {
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  border-radius: 6px;
+  background: rgb(52 84 112 / 0.85);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.panel-ghost svg {
+  display: block;
+}
+
+/* ---- がれきの撤去 ---- */
+
+.rubble {
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+  border: 2px solid #3c4d5e;
+  border-radius: 12px;
+  box-shadow: 0 16px 50px rgb(0 0 0 / 0.5);
+}
+
+.door {
+  position: absolute;
+  inset: 0;
+}
+
+.wall {
+  fill: #18222d;
+}
+
+.frame {
+  fill: #2c3a48;
+}
+
+.glass {
+  fill: #0d151d;
+  transition: fill 1s 0.3s;
+}
+
+.bars {
+  stroke: #2c3a48;
+  stroke-width: 1.4;
+}
+
+.knob {
+  fill: #90a4b6;
+}
+
+.is-done .glass {
+  fill: #ffcb87;
+}
+
+.rubble button {
+  --cell: calc(100cqw / var(--side));
+  display: flex;
+  position: absolute;
+  top: calc(var(--y) * var(--cell));
+  left: calc(var(--x) * var(--cell));
+  width: calc(var(--w) * var(--cell));
+  height: calc(var(--h) * var(--cell));
+  padding: 0;
+  border: 3px solid #121a24;
+  border-radius: 9px;
+  background: repeating-linear-gradient(var(--grain), rgb(60 34 12 / 0.28) 0 2px, transparent 2px 11px), var(--wood, #a9794a);
+  transition: transform 0.32s ease-in, opacity 0.32s ease-in, filter 0.15s;
+}
+
+.rubble button[data-tone='1'] {
+  --wood: #96693f;
+}
+
+.rubble button[data-tone='2'] {
+  --wood: #b98a58;
+}
+
+.rubble button[data-tone='3'] {
+  --wood: #87704f;
+}
+
+.rubble button[data-heading='0'],
+.rubble button[data-heading='2'] {
+  --grain: 90deg;
+  flex-direction: column;
+}
+
+.rubble button[data-heading='1'],
+.rubble button[data-heading='3'] {
+  --grain: 0deg;
+}
+
+.rubble button[data-heading='1'],
+.rubble button[data-heading='2'] {
+  justify-content: flex-end;
+}
+
+.rubble button:hover {
+  filter: brightness(1.18);
+}
+
+.rubble button:focus-visible {
+  z-index: 1;
+}
+
+.arrow {
+  flex: none;
+  width: calc(var(--cell) - 6px);
+  height: calc(var(--cell) - 6px);
+  padding: calc(var(--cell) * 0.17);
+  fill: #fff4e2;
+}
+
+.rubble [data-heading='1'] .arrow {
+  transform: rotate(90deg);
+}
+
+.rubble [data-heading='2'] .arrow {
+  transform: rotate(180deg);
+}
+
+.rubble [data-heading='3'] .arrow {
+  transform: rotate(270deg);
+}
+
+.rubble button.is-gone {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(calc(var(--dx) * 100cqw), calc(var(--dy) * 100cqw));
+}
+
+.rubble .is-snagged {
+  animation: snag 0.28s;
+}
+
+.rubble .is-blocking {
+  animation: blocking 0.8s;
+}
+
+.is-choosing .rubble button {
+  outline: 2px dashed var(--route);
+  outline-offset: -6px;
+}
+
+@keyframes snag {
+  40% {
+    transform: translate(calc(var(--dx) * 9px), calc(var(--dy) * 9px));
+  }
+
+  70% {
+    transform: translate(calc(var(--dx) * -4px), calc(var(--dy) * -4px));
+  }
+}
+
+@keyframes blocking {
+  0%,
+  60% {
+    border-color: #fff;
+    filter: brightness(1.5);
+  }
+}
+
+/* ---- 屋根の板張り ---- */
+
+.boards {
+  width: 100%;
+  height: 100%;
+}
+
+.boards > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: calc(var(--tall, 100vh) - 88px);
+  touch-action: none;
+  user-select: none;
+}
+
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  font-size: 13px;
+}
+
+.moves div {
+  display: flex;
+  gap: 8px;
+}
+
+.moves dt {
+  color: var(--route);
+  font-weight: 700;
+}
+
+.moves dd {
+  margin: 0;
+}
+
+.moves span {
+  margin-left: 8px;
+  color: var(--ink-soft);
+}
+
+.is-done .moves {
+  display: none;
+}
+
+/* 板の欠けた所を押しても、つかめるようにする */
+.board .hit {
+  fill: transparent;
+}
+
+.board.is-placed .hit {
+  display: none;
+}
+
+.roof {
+  fill: #3a4653;
+}
+
+.tiles {
+  fill: none;
+  stroke: #2b3541;
+  stroke-width: 0.05;
+}
+
+.hole {
+  fill: #060a10;
+}
+
+.hole-grid {
+  fill: none;
+  stroke: #1d2b39;
+  stroke-width: 0.03;
+}
+
+.hole-edge {
+  fill: none;
+  stroke: #8fa6bb;
+  stroke-width: 0.07;
+  stroke-linecap: square;
+}
+
+.ghost {
+  fill: rgb(168 220 255 / 0.32);
+}
+
+.board {
+  cursor: grab;
+  outline: none;
+}
+
+.board .wood {
+  fill: #b98a58;
+  stroke: #b98a58;
+  stroke-width: 0.01;
+}
+
+.board[data-tone='1'] .wood {
+  fill: #96693f;
+  stroke: #96693f;
+}
+
+.board[data-tone='2'] .wood {
+  fill: #c9a274;
+  stroke: #c9a274;
+}
+
+.board[data-tone='3'] .wood {
+  fill: #87704f;
+  stroke: #87704f;
+}
+
+.board[data-tone='4'] .wood {
+  fill: #a9794a;
+  stroke: #a9794a;
+}
+
+.board .grain {
+  fill: none;
+  stroke: rgb(60 34 12 / 0.3);
+  stroke-width: 0.035;
+}
+
+.board .edge {
+  fill: none;
+  stroke: #1c130a;
+  stroke-width: 0.07;
+  stroke-linecap: square;
+}
+
+.board:hover .edge {
+  stroke: #fff4e2;
+}
+
+.board:focus-visible .edge {
+  stroke: var(--route);
+  stroke-width: 0.11;
+}
+
+.board.is-held {
+  cursor: grabbing;
+  opacity: 0.85;
+}
+
+.board.is-fixed {
+  cursor: default;
+}
+
+.board.is-fixed .edge {
+  stroke: #fff4e2;
+}
+
+.is-done .board {
+  cursor: default;
+}
+
+/* 基板の配電工事。板張りと同じ画面を、配電盤の色にする */
+.units .roof {
+  fill: #46535f;
+}
+
+.units .screws {
+  fill: #20292f;
+  stroke: #7d8d9b;
+  stroke-width: 0.04;
+}
+
+.units .hole-edge {
+  stroke: #b7c4cf;
+}
+
+.units .board .wood {
+  fill: #1f6b4c;
+  stroke: #1f6b4c;
+}
+
+.units .board[data-tone='1'] .wood {
+  fill: #175a5c;
+  stroke: #175a5c;
+}
+
+.units .board[data-tone='2'] .wood {
+  fill: #2f7a3d;
+  stroke: #2f7a3d;
+}
+
+.units .board[data-tone='3'] .wood {
+  fill: #22577a;
+  stroke: #22577a;
+}
+
+.units .board[data-tone='4'] .wood {
+  fill: #3f6b2a;
+  stroke: #3f6b2a;
+}
+
+.units .board .grain {
+  stroke: #c79a5b;
+  stroke-width: 0.09;
+  stroke-linecap: round;
+  transition: stroke 0.6s;
+}
+
+.units .board .pads {
+  fill: #12241c;
+  stroke: #dcb375;
+  stroke-width: 0.07;
+  transition: fill 0.6s;
+}
+
+.units .board .edge {
+  stroke: #07130f;
+}
+
+.units .board:hover .edge,
+.units .board.is-fixed .edge {
+  stroke: #e2fff0;
+}
+
+.units .board:focus-visible .edge {
+  stroke: var(--route);
+}
+
+.is-done .units .grain {
+  stroke: #ffc77d;
+}
+
+.is-done .units .pads {
+  fill: #fff0d4;
+}
+
+/* ---- 狭い画面と、動きを減らす設定 ---- */
+
+@media (width < 860px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+
+  .panels .wiring {
+    width: 100%;
+  }
+
+  .tray {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wires,
+  .rubble button,
+  .shape polygon,
+  .glass {
+    transition: none;
+  }
+
+  .rubble .is-snagged,
+  .is-done .frames .spark {
+    animation: none;
+  }
+}
+
+/* ---- 線路の敷き直し ---- */
+
+.rails {
+  width: min(100%, var(--tall, 100vh) - 104px, 660px);
+  max-width: calc((var(--side) + 1.6) * 112px);
+}
+
+.rails > svg {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+
+.rails .plate {
+  fill: #10181f;
+  stroke: #46586b;
+  stroke-width: 0.04;
+}
+
+.rails .slot {
+  fill: #1b2731;
+  stroke: none;
+}
+
+.rails .cell:hover .slot {
+  fill: #243442;
+}
+
+.rails .bed,
+.rails .ties,
+.rails .iron,
+.rails .glow {
+  fill: none;
+  pointer-events: none;
+}
+
+.rails .bed {
+  stroke: #4a4640;
+  stroke-width: 0.56;
+}
+
+.rails .ties {
+  stroke: #8a7358;
+  stroke-width: 0.44;
+  stroke-dasharray: 0.07 0.0966;
+  stroke-dashoffset: -0.05;
+}
+
+.rails .iron {
+  stroke: #c5d3e0;
+  stroke-width: 0.055;
+}
+
+.rails .is-half .iron,
+.rails .is-half .ties {
+  opacity: 0.6;
+}
+
+.rails .is-fixed .iron {
+  stroke: #ffd9a0;
+}
+
+.rails .outside {
+  opacity: 0.85;
+}
+
+.rails .outside text {
+  fill: #dfeaf4;
+  font-size: 0.24px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.rails .on {
+  display: none;
+  fill: #6fc3f2;
+}
+
+.rails .no {
+  display: none;
+  fill: none;
+  stroke: #6d8197;
+  stroke-width: 0.05;
+  stroke-linecap: round;
+}
+
+.rails .pin {
+  display: none;
+  fill: none;
+  stroke: #ffd9a0;
+  stroke-width: 0.04;
+}
+
+.rails .is-on .on,
+.rails .is-no .no,
+.rails .is-fixed .pin {
+  display: block;
+}
+
+.rails .is-no .slot {
+  fill: #141d25;
+}
+
+.rails .face {
+  fill: #dfe8f2;
+}
+
+.rails .ring {
+  display: none;
+  fill: none;
+  stroke: #7a1c1c;
+  stroke-width: 0.04;
+  stroke-dasharray: 0.09 0.07;
+}
+
+.rails .dial text {
+  fill: #14203a;
+  font-size: 0.36px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.rails .is-met {
+  cursor: pointer;
+}
+
+.rails .is-met .face {
+  fill: #24507a;
+}
+
+.rails .is-met text {
+  fill: #d5eeff;
+}
+
+.rails .is-off .face {
+  fill: #ff8f86;
+}
+
+.rails .is-off .ring {
+  display: block;
+}
+
+.rails .cursor {
+  display: none;
+  fill: none;
+  stroke: var(--route);
+  stroke-width: 0.05;
+  pointer-events: none;
+}
+
+.rails > svg:focus-visible .cursor {
+  display: block;
+}
+
+.rails .glow {
+  display: none;
+  stroke: #ffd48f;
+  stroke-width: 0.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.is-done .rails .glow {
+  display: block;
+  opacity: 0;
+  animation: run-rail 1.3s ease-in-out;
+}
+
+.is-done .rails .iron {
+  stroke: #ffc77d;
+}
+
+.is-done .rails .no,
+.is-done .rails .cursor {
+  display: none;
+}
+
+/* 光が線路を走り抜けて消え、敷き終えた線路が残る */
+@keyframes run-rail {
+  from {
+    opacity: 0.8;
+    stroke-dashoffset: 1;
+  }
+
+  45%,
+  65% {
+    opacity: 0.8;
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* つながったときに、盤の位置がずれないように、操作の説明の場所を残す */
+.is-done:has(.rails) .moves {
+  display: flex;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-done .rails .glow {
+    animation: none;
+  }
+}

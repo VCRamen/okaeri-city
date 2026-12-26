@@ -1,0 +1,18 @@
+node_modules/
+dist/
+*.local
+.claude/
+
+# 地図の元データ（ODbL）。日本全体のファイルは2.6 GBある
+data/
+
+# 加工した地図ファイル。作り直すたびに履歴がふくらむので、別の枝（maps）に、最新の1回分だけを置く。tools/save-maps.ts
+public/maps/*.json
+.maps/
+
+# 曲は配らない。手元で start.bat から遊ぶときだけ流れる
+bgm/*
+!bgm/曲の入れ方.txt
+
+# 古い版の控え
+docs/history/

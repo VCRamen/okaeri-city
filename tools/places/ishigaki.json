@@ -1,0 +1,15 @@
+{
+  "id": "ishigaki",
+  "name": "石垣",
+  "prefecture": "沖縄県",
+  "city": {
+    "code": "47207",
+    "name": "石垣市"
+  },
+  "at": [
+    24.34,
+    124.156
+  ],
+  "station": null,
+  "size": 1.5
+}

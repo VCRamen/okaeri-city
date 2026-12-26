@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Shift_JIS と CRLF のままにしないと、Windows で文字化けして動かない
+start.bat -text
+*.png binary

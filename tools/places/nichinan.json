@@ -1,0 +1,15 @@
+{
+  "id": "nichinan",
+  "name": "飫肥",
+  "prefecture": "宮崎県",
+  "city": {
+    "code": "45204",
+    "name": "日南市"
+  },
+  "at": [
+    31.6275,
+    131.3535
+  ],
+  "station": null,
+  "size": 2.3
+}
