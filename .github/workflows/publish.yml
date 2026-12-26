@@ -24,7 +24,7 @@ jobs:
       matrix:
         include:
           - name: 足した街
-            files: tests/added
+            files: tests/added/
           - name: 修理
             files: tests/repair
           - name: そのほか
